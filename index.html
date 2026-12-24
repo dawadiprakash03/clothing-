@@ -126,6 +126,16 @@ dialog{max-height:85dvh;padding:18px}
 .looks b{font-size:1.1rem;left:10px;bottom:10px;padding:7px 16px}
 }
 </style>
+<style>
+.models figure:nth-child(1) img{height:108%}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;text-transform:none;letter-spacing:-.02em;line-height:1.02;font-size:clamp(3rem,8vw,6.5rem)}
+@media(max-width:600px){h1{font-size:clamp(2.8rem,14vw,4.2rem)}}
+#filters{position:relative;flex-wrap:nowrap;overflow-x:auto;gap:4px;width:fit-content;max-width:100%;padding:6px;border-radius:99px;background:#fffaf266;border:1px solid #fff;box-shadow:inset 0 1px 2px #fff,0 8px 24px #5a3a1c1f;backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);scrollbar-width:none}
+#filters button{position:relative;z-index:1;flex:none;background:none;border-color:transparent;color:#2b1c12;transition:color .3s,transform .2s}
+#filters button[aria-pressed=true]{background:none;color:#2b1c12}
+#filters button:active{transform:scale(.93)}
+#glass{position:absolute;left:0;top:6px;border-radius:99px;pointer-events:none;background:linear-gradient(160deg,#ffffffe6,#ffffff40 45%,#d9b98a66);border:1px solid #fff;box-shadow:inset 0 2px 3px #fff,inset 0 -5px 10px #8a62381f,0 4px 14px #5a3a1c40;transition:transform .5s cubic-bezier(.3,1.45,.5,1),width .5s cubic-bezier(.3,1.45,.5,1)}
+</style>
 </head>
 <body>
 <header><a class="logo" href="#top"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#3a2117"/><g fill="#1d0f08"><circle cx="18" cy="17" r="8.5" stroke="#fbf1e2" stroke-width="2"/><circle cx="46" cy="17" r="8.5" stroke="#fbf1e2" stroke-width="2"/></g><ellipse cx="32" cy="32" rx="20" ry="18" fill="#fbf1e2"/><g fill="#2b1c12"><ellipse cx="23.5" cy="30" rx="5" ry="7" transform="rotate(38 23.5 30)"/><ellipse cx="40.5" cy="30" rx="5" ry="7" transform="rotate(-38 40.5 30)"/><path d="M28.5 37.5q3.500-2 7 0-1 4-3.500 4t-3.500-4z"/></g><g fill="#fbf1e2"><circle cx="25" cy="29" r="1.8"/><circle cx="39" cy="29" r="1.8"/></g><path d="M28 43.5q4 3.500 8 0" fill="none" stroke="#2b1c12" stroke-width="1.8" stroke-linecap="round"/><path d="M19 49l13 4 13-4-4 9-9-3-9 3z" fill="#dc9a4e"/></svg><span>PANDA CLOTHING</span></a><a href="#shop">Shop</a><a href="#custom">Custom design</a><a href="#help">How to order</a><button id="bagBtn">Bag (0)</button></header>
@@ -212,6 +222,16 @@ draw('All');save();preview();
 </script>
 <script>
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+</script>
+<script>
+(()=>{const base=draw,bar=document.getElementById('filters'),glass=document.createElement('span');
+glass.id='glass';glass.setAttribute('aria-hidden','true');
+const place=b=>{glass.style.width=b.offsetWidth+'px';glass.style.height=b.offsetHeight+'px';glass.style.transform=`translateX(${b.offsetLeft}px)`};
+const render=c=>{const x=bar.scrollLeft;base(c);bar.prepend(glass);bar.scrollLeft=x;void glass.offsetWidth;const b=bar.querySelector('[aria-pressed=true]');if(b){place(b);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)glass.animate([{scale:'1 1'},{scale:'1.18 .86'},{scale:'1 1'}],{duration:450,easing:'ease-out'})}};
+draw=c=>{render(c);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('grid').animate([{opacity:0,filter:'blur(8px)',transform:'translateY(14px) scale(.98)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.8,.2,1)'})};render('All');
+addEventListener('resize',()=>{const b=bar.querySelector('[aria-pressed=true]');if(b)place(b)});
+document.fonts.ready.then(()=>{const b=bar.querySelector('[aria-pressed=true]');if(b)place(b)})})();
 </script>
 </body>
 </html>
