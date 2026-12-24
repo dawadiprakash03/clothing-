@@ -357,7 +357,7 @@ table('sInfo',info);
 table('sItems',rows.map(r=>[r.n+' × '+r.q,money(r.p==null?null:r.p*r.q)]));
 table('sTotal',totals);
 slipText=['ORDER SLIP',...info.map(x=>x.join(': ')),'',...rows.map(r=>`${r.q} x ${r.n}: ${money(r.p)}`),'',...totals.map(x=>x.join(': '))].join('\n');
-$('sMsg').textContent='Your order is not sent yet. Press Send order.';$('sOut').hidden=true;$('bag2').close();$('slip').showModal()};
+$('sMsg').textContent='Your order is not sent yet. Press Send order.';$('sOut').hidden=true;$('bag2').close();$('slip').showModal();if(EMAIL_URL){emailFailed=false;$('sSend').click()}};
 const EMAIL_URL=''; // paste your Google Apps Script web app link here
 let emailFailed=false;
 $('sSend').onclick=async()=>{let note;
