@@ -91,6 +91,35 @@ footer{background:#3a2117;color:#fff8f0}
 header a.logo,p.logo{display:flex;align-items:center;gap:10px}.mark{width:44px;height:44px;flex:none}footer .mark{border:1px solid #fbf1e255;border-radius:50%}
 #bagBtn{white-space:nowrap}header .logo span{line-height:.95}
 @media(max-width:420px){.mark{width:36px;height:36px}header .logo{gap:7px}}
+
+/* phones */
+img,svg{max-width:100%}
+@media(max-width:600px){
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 112px)}
+header{flex-wrap:wrap;gap:6px 18px;padding:8px 16px}
+header .logo{font-size:1.35rem;gap:7px}
+header .mark{width:34px;height:34px}
+header button{padding:7px 12px;min-height:44px}
+header a:not(.logo){display:block;order:3;padding:8px 0;font-weight:600;font-size:.9rem}
+.hero{padding:24px 16px 0}
+h1{font-size:clamp(3.2rem,17vw,5rem)}
+.copy{padding-bottom:8px}
+.hero .btn{display:block;text-align:center;margin:0 0 10px}
+section{padding:40px 16px}
+footer{padding:32px 16px}
+.looks button{height:340px}
+#filters{flex-wrap:nowrap;overflow-x:auto;padding:4px 0 8px}
+#filters button{flex:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+.item p{flex-direction:column;gap:0;font-size:.9rem;line-height:1.35}
+.item{display:flex;flex-direction:column}
+.item>button{margin-top:auto;padding:9px 6px;font-size:.9rem}
+.heart{width:44px;height:44px;top:6px;right:6px}
+.pic em{font-size:.65rem;left:6px;bottom:6px}
+#lines button{min-width:44px;min-height:44px}
+dialog{max-height:85dvh;padding:18px}
+}
+@media(hover:none){button:hover:enabled,.btn:hover,.looks button:hover img,.pic:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -175,6 +204,9 @@ $('out').value=t;$('out').hidden=false;
 try{await navigator.clipboard.writeText(t);$('msg').textContent='Order copied. Paste it into a message to the shop.'}
 catch(e){$('out').select();$('msg').textContent='Select the text below and copy it.'}};
 draw('All');save();preview();
+</script>
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
 </script>
 </body>
 </html>
