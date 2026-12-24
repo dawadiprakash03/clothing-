@@ -1,7 +1,7 @@
 // Panda Clothing service worker: always try the latest page, use the saved copy when offline.
 const CACHE = 'panda-v1';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.add('./asmr.html')).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then(c => c.add('./index.html')).catch(() => {}));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
@@ -15,5 +15,5 @@ self.addEventListener('fetch', e => {
   e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy))); }
     return res;
-  }).catch(async () => (await caches.match(req)) || (req.mode === 'navigate' && await caches.match('./asmr.html')) || Response.error()));
+  }).catch(async () => (await caches.match(req)) || (req.mode === 'navigate' && await caches.match('./index.html')) || Response.error()));
 });
