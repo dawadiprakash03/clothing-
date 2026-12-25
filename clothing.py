@@ -390,6 +390,15 @@ $('tyNote').textContent=note;$('slipView').hidden=true;$('thanks').hidden=false;
 $('tyAgain').onclick=()=>{$('thanks').hidden=true;$('slipView').hidden=false};
 $('tyDone').onclick=()=>{bag=[];save();$('co').reset();$('slip').close();$('thanks').hidden=true;$('slipView').hidden=false;scrollTo(0,0)};
 $('sBack').onclick=()=>{$('slip').close();$('bag2').showModal()};
+// New items. To add a price, replace null with a number, e.g. 900
+// To use a real photo, replace pic(...) with 'your photo link'
+const pic=(d,f)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="${d}" fill="${f}" stroke="#2b1c12" stroke-width=".8" stroke-linejoin="round"/></svg>`);
+for(const [name,tags,price,img] of [
+['Tank top',['Men','Gym'],null,pic(S.tank,'#a9a9ad')],
+['T-shirt',['Men','Trend'],null,pic(S.tee,'#fdfcf9')],
+['Hoodie',['Men','Trend'],null,pic(S.hoodie,'#1f2747')],
+['Trousers',['Men','Trend'],null,pic('M30 8H70L78 92H59L50 34L41 92H22Z','#5a6132')]
+]){P.push([name,tags,price]);IMG.push(img)}
 draw('All');save();preview();
 </script>
 <script>
